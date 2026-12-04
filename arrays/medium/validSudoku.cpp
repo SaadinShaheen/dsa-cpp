@@ -65,6 +65,33 @@ class Better
         }
 };
 
+class Optimal
+{
+    public:
+        bool isValidSudoku(vector<vector<char>> &board)
+        {
+            unordered_set<string> st;
+            for(int i=0; i<9; i++)
+            {
+                for(int j=0; j<9; j++)
+                {
+                    if(board[i][j] == '.')
+                        continue;
+                    
+                    string row = string(1, board[i][j]) + "_ROW_" + to_string(i);
+                    string col = string(1, board[i][j]) + "_COL_" + to_string(j);
+                    string box = string(1, board[i][j]) + "_BOX_" + to_string(i/3) + "_" + to_string(j/3);
+
+                    if(st.find(row) != st.end() || st.find(col) != st.end() || st.find(box) != st.end())
+                        return false;
+                    st.insert(row);
+                    st.insert(col);
+                    st.insert(box);
+                }
+            }
+            return true;
+        }
+};
 int main()
 {
     vector<vector<char>> board = {{'5', '3', '.', '.', '7', '.', '.', '.', '.'},
@@ -78,6 +105,12 @@ int main()
                                   {'.', '.', '.', '.', '8', '.', '.', '7', '9'}};
     Better obj;
     bool res = obj.isValidSudoku(board);
-    cout<<"Board is: "<<res;
+    cout<<"Better Approach"<<endl;
+    cout<<"Board is: "<<res<<endl<<endl;
+
+    Optimal obj1;
+    bool res1 = obj1.isValidSudoku(board);
+    cout<<"Optimal Solution"<<endl;
+    cout<<"Board is: "<<res1;
     return 0;
 }
