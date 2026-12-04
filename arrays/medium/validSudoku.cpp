@@ -39,7 +39,7 @@ class Better
             //validate columns
             for(int col=0; col<9; col++)
             {
-                set<char> st;
+                unordered_set<char> st;
                 for(int row=0; row<9; row++)
                 {
                     if(board[row][col] == '.')
